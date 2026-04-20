@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Indus Valley Talent - Indus Valley Talent</title>
+    <link href="./src/input.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        .circle-gradient {
+            background: linear-gradient(135deg, #88D66C 0%, #4abc48 100%);
+        }
+
+        .circle-gradient-dark {
+            background: linear-gradient(135deg, #4abc48 0%, #1e3a1e 100%);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-slate-800 bg-white overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="sticky top-4 z-50 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div
+            class="relative flex h-20 items-center justify-between rounded-2xl bg-white/80 backdrop-blur-md shadow-sm border border-parrot-100 px-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0 flex items-center gap-2" onclick="window.location.href='index.html'"
+                    style="cursor: pointer;">
+                    <!-- Logo -->
+                    <img src="/logo.png?v=4" alt="Indus Valley Talent Logo" class="h-10 w-auto">
+                    <span class="text-xl font-semibold tracking-wider text-gray-900"
+                        style="font-family: 'Outfit', sans-serif;">INDUS VALLEY TALENT</span>
+                </div>
+                <div class="hidden md:block ml-10">
+                    <div class="flex space-x-8 relative" id="nav-container">
+                        <a href="about.html"
+                            class="nav-link text-gray-600 hover:text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">About
+                            Us</a>
+                        <a href="why-ivt.html"
+                            class="nav-link text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">Why
+                            Indus Valley Talent</a>
+                        <a href="career.html"
+                            class="nav-link text-gray-600 hover:text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">Career</a>
+                        <a href="contact.html"
+                            class="nav-link text-gray-600 hover:text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">Contact
+                            Us</a>
+                        <div id="nav-indicator"
+                            class="absolute bottom-0 left-0 h-0.5 bg-parrot-500 rounded-full pointer-events-none opacity-0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center gap-4">
+                    <a href="#"
+                        class="px-5 py-2.5 text-sm font-medium text-gray-700 hover:text-parrot-700 transition-colors">Login</a>
+                    <a href="#" class="btn-primary flex items-center gap-2 !px-5 !py-2.5 text-sm">
+                        Get Started
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor" class="w-4 h-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                        </svg>
+                    </a>
+                </div>
+                <button id="mobile-menu-button"
+                    class="md:hidden p-2 text-gray-600 hover:text-parrot-600 focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-24 left-4 right-4 bg-white rounded-2xl shadow-2xl border border-parrot-100 p-6 z-50">
+            <div class="flex flex-col space-y-4">
+                <a href="about.html"
+                    class="text-lg font-medium text-gray-700 hover:text-parrot-600 px-4 py-2 rounded-lg hover:bg-parrot-50 transition-colors">About
+                    Us</a>
+                <a href="why-ivt.html" class="text-lg font-medium text-parrot-600 px-4 py-2 rounded-lg bg-parrot-50">Why
+                    Indus Valley Talent</a>
+                <a href="career.html"
+                    class="text-lg font-medium text-gray-700 hover:text-parrot-600 px-4 py-2 rounded-lg hover:bg-parrot-50 transition-colors">Career</a>
+                <a href="contact.html"
+                    class="text-lg font-medium text-gray-700 hover:text-parrot-600 px-4 py-2 rounded-lg hover:bg-parrot-50 transition-colors">Contact
+                    Us</a>
+                <div class="pt-4 border-t border-gray-100 flex flex-col gap-4">
+                    <a href="#" class="px-4 py-3 text-center rounded-lg font-medium text-gray-700 bg-gray-50">Login</a>
+                    <a href="#"
+                        class="px-4 py-3 text-center rounded-lg font-medium text-white bg-parrot-600 shadow-lg shadow-parrot-600/20">Get
+                        Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION (REF IMG 0) -->
+    <header class="relative min-h-[80vh] flex items-center bg-[#050505] overflow-hidden">
+        <!-- Blended Tech/Team Background -->
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=2000"
+            class="absolute inset-0 w-full h-full object-cover opacity-30" alt="Team Background">
+
+        <!-- Parrot Green Blending -->
+        <div class="absolute inset-0 bg-gradient-to-r from-parrot-950/80 via-black/40 to-transparent"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,#4abc48_0%,transparent_50%)] opacity-20">
+        </div>
+
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <p class="text-parrot-500 font-bold uppercase tracking-[0.3em] mb-6 text-sm">Why Indus Valley Talent?
+                </p>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-8 leading-tight"
+                    style="font-family: 'Outfit', sans-serif;">
+                    Why Choose IVT For Your <br>
+                    Business <span class="text-parrot-400 italic">Solutions?</span>
+                </h1>
+                <p class="text-gray-300 text-xl leading-relaxed mb-12">
+                    Indus Valley Talent combines innovation, expertise, and a client-first approach to deliver scalable
+                    BPO solutions that drive growth and efficiency. With a proven track record of success, we are
+                    committed to aligning our talent with your unique goals.
+                </p>
+                <div class="flex flex-wrap gap-6">
+                    <a href="contact.html"
+                        class="bg-white text-gray-900 font-bold px-10 py-5 rounded-full hover:bg-parrot-50 transition-all flex items-center gap-2 group">
+                        Work With Us
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+                            stroke="currentColor" class="w-5 h-5 transform group-hover:rotate-45 transition-transform">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                        </svg>
+                    </a>
+                    <button
+                        class="bg-transparent border-2 border-white/30 text-white font-bold px-10 py-5 rounded-full hover:bg-white/10 transition-all">
+                        Book a Call
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. WHAT MAKES US DIFFERENT SECTION (REF IMG 0/1) -->
+    <section class="py-32 bg-white relative overflow-hidden">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-20 items-start">
+                <div>
+                    <h2 class="text-5xl md:text-6xl font-bold text-gray-900 mb-10"
+                        style="font-family: 'Outfit', sans-serif;">
+                        What Makes <br> Us <span class="text-parrot-600">Different.</span>
+                    </h2>
+                    <p class="text-gray-500 text-lg leading-relaxed mb-12">
+                        Discover why businesses trust Indus Valley Talent for innovative, reliable, and tailored
+                        outsourcing solutions. From exceptional quality to timely delivery and lasting partnerships, we
+                        deliver measurable results that drive success.
+                    </p>
+                </div>
+
+                <div class="space-y-12">
+                    <!-- Feature 1 -->
+                    <div class="flex gap-8 group">
+                        <div
+                            class="flex-shrink-0 w-16 h-16 bg-white border-2 border-parrot-500 rounded-2xl flex items-center justify-center text-parrot-600 text-3xl font-black shadow-[0_10px_30px_-5px_rgba(136,214,108,0.4)] group-hover:bg-parrot-500 group-hover:text-white transition-all duration-300">
+                            1
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-bold text-gray-900 mb-2">Tailored Solutions</h4>
+                            <p class="text-gray-500 leading-relaxed">
+                                We design custom BPO strategies that perfectly align with your business needs, ensuring
+                                maximum ROI and operational efficiency.
+                            </p>
+                            <div class="w-full h-px bg-gray-100 mt-8"></div>
+                        </div>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="flex gap-8 group">
+                        <div
+                            class="flex-shrink-0 w-16 h-16 bg-white border-2 border-parrot-500 rounded-2xl flex items-center justify-center text-parrot-600 text-3xl font-black shadow-[0_10px_30px_-5px_rgba(136,214,108,0.4)] group-hover:bg-parrot-500 group-hover:text-white transition-all duration-300">
+                            2
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-bold text-gray-900 mb-2">Proven Expertise</h4>
+                            <p class="text-gray-500 leading-relaxed">
+                                Our team brings years of experience and deep industry knowledge, ensuring reliable
+                                outcomes and high-quality customer management.
+                            </p>
+                            <div class="w-full h-px bg-gray-100 mt-8"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FEATURE GRID (REF IMG 1 - COLOR CONVERTED) -->
+    <section class="py-24 bg-gray-50 overflow-hidden">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-0 rounded-[2.5rem] overflow-hidden shadow-2xl">
+                <!-- Block 1: Text -->
+                <div class="bg-parrot-500 p-16 lg:p-24 flex flex-col justify-center text-white">
+                    <h3 class="text-4xl font-bold mb-8" style="font-family: 'Outfit', sans-serif;">Just the Right Size
+                    </h3>
+                    <p class="text-white/90 text-lg leading-relaxed">
+                        Indus Valley Talent is a leading provider of offshore talent and BPO services. Over the past
+                        years, we have dramatically expanded our service offerings. We are large enough to satisfy every
+                        requirement you may have, yet small enough to care and provide all of the personal attention you
+                        need.
+                    </p>
+                </div>
+                <!-- Block 2: Image -->
+                <div class="relative h-[400px] md:h-auto">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1200"
+                        class="absolute inset-0 w-full h-full object-cover" alt="Team Interaction">
+                    <div class="absolute inset-0 bg-parrot-900/10"></div>
+                </div>
+                <!-- Block 3: Image -->
+                <div class="relative h-[400px] md:h-auto overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=1200"
+                        class="absolute inset-0 w-full h-full object-cover" alt="Knowledge Transfer">
+                    <div class="absolute inset-0 bg-parrot-900/10"></div>
+                </div>
+                <!-- Block 4: Text -->
+                <div class="bg-white p-16 lg:p-24 flex flex-col justify-center">
+                    <h3 class="text-4xl font-bold text-gray-900 mb-8" style="font-family: 'Outfit', sans-serif;">
+                        Knowledge Transfer</h3>
+                    <p class="text-gray-500 text-lg leading-relaxed">
+                        Excellence doesn't end when operations go live. To ensure our clients achieve sustained value,
+                        all engagements include our best efforts to transfer critical knowledge and best practices to
+                        your in-house teams—every step of the way.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PROCESS DIAGRAM (REF IMG 2 - COLOR CONVERTED) -->
+    <section class="py-32 bg-white relative overflow-hidden">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-16">
+                <!-- Left Side Content -->
+                <div class="lg:w-1/3 space-y-24">
+                    <div class="text-right">
+                        <h4 class="text-xl font-bold text-gray-900 uppercase tracking-widest mb-4">Simulate Real Users
+                        </h4>
+                        <p class="text-gray-500 text-sm leading-relaxed">We test the right things at the right time by
+                            simulating real human interaction. We factor in browsing habits, click patterns, and
+                            response times to provide the closest representation of live traffic.</p>
+                    </div>
+                    <div class="text-right">
+                        <h4 class="text-xl font-bold text-gray-900 uppercase tracking-widest mb-4">Collaborate With Us
+                        </h4>
+                        <p class="text-gray-500 text-sm leading-relaxed">Your success is our priority. Our team works as
+                            an extension of yours, identifying bottlenecks, optimizing data flows, and offering
+                            strategic guidance for long-term scalability.</p>
+                    </div>
+                </div>
+
+                <!-- Center Diagram (Parrot Green Version) -->
+                <div class="lg:w-1/3 relative flex items-center justify-center">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div
+                            class="w-48 h-48 rounded-full circle-gradient flex items-center justify-center shadow-2xl transform hover:scale-105 transition-all">
+                            <span class="text-white font-bold tracking-widest text-lg uppercase">Simulate</span>
+                        </div>
+                        <div
+                            class="w-48 h-48 rounded-full circle-gradient-dark flex items-center justify-center shadow-2xl transform hover:scale-105 transition-all">
+                            <span class="text-white font-bold tracking-widest text-lg uppercase">Analyze</span>
+                        </div>
+                        <div
+                            class="w-48 h-48 rounded-full circle-gradient-dark flex items-center justify-center shadow-2xl transform hover:scale-105 transition-all">
+                            <span class="text-white font-bold tracking-widest text-lg uppercase">Collaborate</span>
+                        </div>
+                        <div
+                            class="w-48 h-48 rounded-full circle-gradient flex items-center justify-center shadow-2xl transform hover:scale-105 transition-all">
+                            <span class="text-white font-bold tracking-widest text-lg uppercase">Eliminate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side Content -->
+                <div class="lg:w-1/3 space-y-24">
+                    <div class="text-left">
+                        <h4 class="text-xl font-bold text-gray-900 uppercase tracking-widest mb-4">Analyze the Data</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed">Gain deep insights into how your systems are
+                            performing. We track response times, user retention, and error rates to deliver beautifully
+                            documented performance reports.</p>
+                    </div>
+                    <div class="text-left">
+                        <h4 class="text-xl font-bold text-gray-900 uppercase tracking-widest mb-4">Eliminate Friction
+                        </h4>
+                        <p class="text-gray-500 text-sm leading-relaxed">When a user perceives friction, you lose them.
+                            We use rigorous testing and performance tuning to eliminate lags, ensuring a seamless
+                            experience that keeps users engaged.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FINAL CTA SECTION (REF IMG 3 - COLOR CONVERTED) -->
+    <section class="relative min-h-[600px] flex items-center overflow-hidden bg-[#050505]">
+        <!-- Split Background (Dark Green / Parrot Green) -->
+        <div class="absolute inset-0 flex flex-col md:flex-row">
+            <div class="md:w-3/5 bg-parrot-950"></div> <!-- Dark Green part -->
+            <div class="md:w-2/5 bg-parrot-600 relative"> <!-- Parrot Green part -->
+                <!-- Angled Divider -->
+                <div
+                    class="absolute top-0 left-0 bottom-0 w-32 bg-parrot-950 -translate-x-1/2 rounded-tr-[160px] rounded-br-[160px] z-10 hidden md:block">
+                </div>
+            </div>
+        </div>
+
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-20 w-full">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="max-w-2xl text-white">
+                    <h2 class="text-5xl md:text-7xl font-bold mb-8 leading-tight"
+                        style="font-family: 'Outfit', sans-serif;">
+                        Our Lofty Goals <br>
+                        Drive Our Success
+                    </h2>
+                    <p class="text-white/80 text-xl leading-relaxed mb-12">
+                        Indus Valley Talent strives to be the best BPO partner in the world and to be our clients'
+                        competitive advantage. Our persistence and constant innovation are in an effort to make this
+                        vision a reality.
+                    </p>
+                    <a href="contact.html"
+                        class="inline-block bg-transparent border-2 border-white text-white font-bold px-12 py-5 rounded-lg hover:bg-white hover:text-gray-900 transition-all uppercase tracking-widest text-sm">
+                        Partner With Us
+                    </a>
+                </div>
+                <!-- Professional Team Image -->
+                <div class="relative group hidden md:block scale-110 translate-x-12">
+                    <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=1200"
+                        class="rounded-3xl shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] transform -rotate-3 transition-transform group-hover:rotate-0"
+                        alt="Success Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Neon Integration Section (Ported) -->
+    <section class="py-32 bg-dark-900 border-t border-gray-800 relative overflow-hidden">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-16 md:mb-0">
+                <div class="flex items-center gap-4 mb-8">
+                    <img src="/logo.png?v=4" alt="Indus Valley Talent Logo" class="h-16 w-auto">
+                    <h2 class="text-3xl md:text-4xl font-semibold text-white tracking-[0.15em]"
+                        style="font-family: 'Outfit', sans-serif;">
+                        INDUS VALLEY TALENT
+                    </h2>
+                </div>
+                <p class="text-gray-400 text-lg max-w-md">Indus Valley Talent offers world class offshore outsourcing &
+                    consulting services specializing in Business Process Outsourcing solutions guaranteed to reduce
+                    costs and improve quality in every global market.</p>
+            </div>
+
+            <div class="md:w-1/2 relative min-h-[500px] flex items-center justify-center">
+                <div class="relative w-full h-full">
+                    <!-- Neon Gmail -->
+                    <div class="absolute top-[5%] left-[10%] group transition-all duration-500 hover:scale-110">
+                        <div
+                            class="w-20 h-20 rounded-[2rem] bg-gray-950 border border-gray-800 flex items-center justify-center shadow-[0_0_50px_-5px_rgba(234,67,53,0.7)] group-hover:shadow-[0_0_80px_0px_rgba(234,67,53,0.9)] transition-shadow duration-500">
+                            <svg class="w-10 h-10 text-[#ff3131] filter drop-shadow-[0_0_12px_rgba(255,49,49,0.9)]"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73l-1.202 1.21c-.26.262-.635.411-.996.402a1.385 1.385 0 0 1-.995-.401l-1.353-1.354-1.353 1.355c-.261.261-.636.41-1 .4a1.38 1.38 0 0 1-.996-.4l-1.192-1.2v9.158H5.637A1.637 1.637 0 0 1 4.001 19.366V5.457c0-2.023 2.385-3.116 3.916-1.795L12 7.067l4.083-3.405c1.53-1.32 3.917-.228 3.917 1.795z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Neon WhatsApp -->
+                    <div class="absolute top-[10%] right-[10%] group transition-all duration-500 hover:scale-110">
+                        <div
+                            class="w-24 h-24 rounded-[2.5rem] bg-gray-950 border border-gray-800 flex items-center justify-center shadow-[0_0_60px_-5px_rgba(37,211,102,0.7)] group-hover:shadow-[0_0_90px_0px_rgba(37,211,102,0.9)] transition-shadow duration-500">
+                            <svg class="w-12 h-12 text-[#25d366] filter drop-shadow-[0_0_15px_rgba(37,211,102,0.9)]"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 py-12">
+        <div
+            class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <img src="/logo.png?v=4" alt="Indus Valley Talent Logo" class="h-10 w-auto">
+                <span class="font-bold text-xl text-gray-900" style="font-family: 'Outfit', sans-serif;">INDUS VALLEY
+                    TALENT</span>
+            </div>
+            <p class="text-gray-500 text-sm">© 2024 Indus Valley Talent. All rights reserved.</p>
+            <div class="flex space-x-6 text-gray-400">
+                <a href="#" class="hover:text-parrot-500">Twitter</a>
+                <a href="#" class="hover:text-parrot-500">LinkedIn</a>
+                <a href="#" class="hover:text-parrot-500">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    if (isHidden) {
+                        mobileMenu.classList.remove('hidden');
+                        menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                    } else {
+                        mobileMenu.classList.add('hidden');
+                        menuIcon.setAttribute('d', 'M4 6h16M4 12h16m-7 6h7');
+                    }
+                });
+            }
+
+            const links = document.querySelectorAll('.nav-link');
+            const indicator = document.getElementById('nav-indicator');
+            const navContainer = document.getElementById('nav-container');
+
+            if (links.length && indicator) {
+                const activeLink = Array.from(links).find(l => l.getAttribute('href') === 'why-ivt.html');
+                if (activeLink) {
+                    const containerRect = navContainer.getBoundingClientRect();
+                    const linkRect = activeLink.getBoundingClientRect();
+                    gsap.set(indicator, { width: linkRect.width, x: linkRect.left - containerRect.left, opacity: 1 });
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

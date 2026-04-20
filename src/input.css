@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  /* Parrot Green Palette */
+  --color-parrot-50: #f2fcf0;
+  --color-parrot-100: #e1f8dd;
+  --color-parrot-200: #c5f1be;
+  --color-parrot-300: #9ce794;
+  --color-parrot-400: #6ed769;
+  --color-parrot-500: #4abc48;
+  --color-parrot-600: #369835;
+  --color-parrot-700: #2c792d;
+  --color-parrot-800: #266028;
+  --color-parrot-900: #204f23;
+  --color-parrot-950: #0d2b10;
+
+  /* Dark Palette */
+  --color-dark-800: #1F2937;
+  --color-dark-900: #111827;
+
+  /* Fonts */
+  --font-sans: 'Inter', sans-serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-parrot-950 text-white px-6 py-3 rounded-full font-medium hover:bg-parrot-800 transition-colors inline-block;
+  }
+
+  .btn-outline {
+    @apply bg-white text-parrot-950 border border-parrot-200 px-6 py-3 rounded-full font-medium hover:bg-parrot-50 transition-colors inline-block;
+  }
+
+  .card-hover {
+    @apply transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply text-slate-800 overscroll-none;
+}

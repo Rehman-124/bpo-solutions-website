@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers - Indus Valley Talent</title>
+    <link href="./src/input.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        .poly-diamond {
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+
+        .career-hero-bg {
+            background-color: #88D66C;
+            /* Parrot Green Base */
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-slate-800 bg-white overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="sticky top-4 z-50 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div
+            class="relative flex h-20 items-center justify-between rounded-2xl bg-white/80 backdrop-blur-md shadow-sm border border-parrot-100 px-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0 flex items-center gap-2" onclick="window.location.href='index.html'"
+                    style="cursor: pointer;">
+                    <!-- Logo -->
+                    <img src="/logo.png?v=4" alt="Indus Valley Talent Logo" class="h-10 w-auto">
+                    <span class="text-xl font-semibold tracking-wider text-gray-900"
+                        style="font-family: 'Outfit', sans-serif;">INDUS VALLEY TALENT</span>
+                </div>
+                <div class="hidden md:block ml-10">
+                    <div class="flex space-x-8 relative" id="nav-container">
+                        <a href="about.html"
+                            class="nav-link text-gray-600 hover:text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">About
+                            Us</a>
+                        <a href="why-ivt.html"
+                            class="nav-link text-gray-600 hover:text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">Why
+                            Indus Valley Talent</a>
+                        <a href="career.html"
+                            class="nav-link text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">Career</a>
+                        <a href="contact.html"
+                            class="nav-link text-gray-600 hover:text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">Contact
+                            Us</a>
+                        <div id="nav-indicator"
+                            class="absolute bottom-0 left-0 h-0.5 bg-parrot-500 rounded-full pointer-events-none opacity-0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center gap-4">
+                    <a href="#"
+                        class="px-5 py-2.5 text-sm font-medium text-gray-700 hover:text-parrot-700 transition-colors">Login</a>
+                    <a href="#" class="btn-primary flex items-center gap-2 !px-5 !py-2.5 text-sm">
+                        Get Started
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor" class="w-4 h-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                        </svg>
+                    </a>
+                </div>
+                <button id="mobile-menu-button"
+                    class="md:hidden p-2 text-gray-600 hover:text-parrot-600 focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-24 left-4 right-4 bg-white rounded-2xl shadow-2xl border border-parrot-100 p-6 z-50">
+            <div class="flex flex-col space-y-4">
+                <a href="about.html"
+                    class="text-lg font-medium text-gray-700 hover:text-parrot-600 px-4 py-2 rounded-lg hover:bg-parrot-50 transition-colors">About
+                    Us</a>
+                <a href="why-ivt.html"
+                    class="text-lg font-medium text-gray-700 hover:text-parrot-600 px-4 py-2 rounded-lg hover:bg-parrot-50 transition-colors">Why
+                    Indus Valley Talent</a>
+                <a href="career.html"
+                    class="text-lg font-medium text-parrot-600 px-4 py-2 rounded-lg bg-parrot-50">Career</a>
+                <a href="contact.html"
+                    class="text-lg font-medium text-gray-700 hover:text-parrot-600 px-4 py-2 rounded-lg hover:bg-parrot-50 transition-colors">Contact
+                    Us</a>
+                <div class="pt-4 border-t border-gray-100 flex flex-col gap-4">
+                    <a href="#" class="px-4 py-3 text-center rounded-lg font-medium text-gray-700 bg-gray-50">Login</a>
+                    <a href="#"
+                        class="px-4 py-3 text-center rounded-lg font-medium text-white bg-parrot-600 shadow-lg shadow-parrot-600/20">Get
+                        Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. CAREER HERO SECTION (STRICT REF 0) -->
+    <section class="career-hero-bg py-32 relative overflow-hidden">
+        <!-- Abstract Shapes Overlay -->
+        <div class="absolute inset-0 opacity-10" style="background-image: 
+                radial-gradient(circle at 20px 20px, white 2px, transparent 0);
+            background-size: 40px 40px;">
+        </div>
+
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <!-- Diamond Avatars and Text Layout -->
+            <div class="flex flex-col items-center">
+                <!-- Top Header Text -->
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-8 tracking-tight"
+                    style="font-family: 'Outfit', sans-serif;">
+                    Be a Part of our <br>
+                    Indus Valley Talent Family. <br>
+                    Join us!
+                </h1>
+
+                <!-- Subtext -->
+                <p class="text-white/90 text-lg max-w-2xl mx-auto mb-12 font-medium">
+                    We are dedicated to making a meaningful difference for the world's leading brands, our team members,
+                    and the communities worldwide that we engage with.
+                </p>
+
+                <!-- Floating Diamond Media Icons (Refined Cluster) -->
+                <div class="relative w-full max-w-5xl h-[600px] mt-12 hidden md:block">
+                    <!-- Avatar 1 -->
+                    <div class="absolute top-[0%] left-[5%] group transition-all duration-500 hover:scale-110">
+                        <div
+                            class="w-48 h-48 poly-diamond bg-white p-2 shadow-[0_20px_60px_-10px_rgba(0,0,0,0.3)] border-white">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=600"
+                                class="w-full h-full object-cover poly-diamond" alt="Team 1">
+                        </div>
+                    </div>
+                    <!-- Avatar 2 -->
+                    <div class="absolute bottom-[0%] left-[15%] group transition-all duration-500 hover:scale-110">
+                        <div class="w-40 h-40 poly-diamond bg-white p-1.5 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.3)]">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=600"
+                                class="w-full h-full object-cover poly-diamond" alt="Team 2">
+                        </div>
+                    </div>
+                    <!-- Avatar 3 -->
+                    <div class="absolute top-[0%] right-[10%] group transition-all duration-500 hover:scale-110">
+                        <div class="w-56 h-56 poly-diamond bg-white p-2 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.4)]">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=600"
+                                class="w-full h-full object-cover poly-diamond" alt="Team 3">
+                        </div>
+                    </div>
+                    <!-- Avatar 4 -->
+                    <div class="absolute top-[40%] right-[0%] group transition-all duration-500 hover:scale-110">
+                        <div class="w-44 h-44 poly-diamond bg-white p-1.5 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.3)]">
+                            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=600"
+                                class="w-full h-full object-cover poly-diamond" alt="Team 4">
+                        </div>
+                    </div>
+                    <!-- Avatar 5 -->
+                    <div class="absolute bottom-[0%] right-[30%] group transition-all duration-500 hover:scale-110">
+                        <div class="w-52 h-52 poly-diamond bg-white p-2 shadow-[0_20px_60px_-10px_rgba(0,0,0,0.3)]">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600"
+                                class="w-full h-full object-cover poly-diamond" alt="Team 5">
+                        </div>
+                    </div>
+                    <!-- Avatar 6 (New) -->
+                    <div class="absolute top-[10%] left-[40%] group transition-all duration-500 hover:scale-110">
+                        <div class="w-36 h-36 poly-diamond bg-white p-1.5 shadow-[0_15px_40px_-5px_rgba(0,0,0,0.3)]">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=600"
+                                class="w-full h-full object-cover poly-diamond" alt="Team 6">
+                        </div>
+                    </div>
+
+                    <!-- Center Buttons Overlay -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-80 space-y-6">
+                        <button
+                            class="bg-white text-parrot-700 font-bold px-10 py-5 rounded-2xl hover:bg-parrot-50 transition-all transform hover:-translate-y-1 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] block w-full text-xl uppercase tracking-wider">
+                            Apply Now
+                        </button>
+                        <button
+                            class="bg-transparent border-2 border-white text-white font-bold px-10 py-5 rounded-2xl hover:bg-white/10 transition-all block w-full text-xl uppercase tracking-wider">
+                            Current Openings
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Only Buttons -->
+                <div class="md:hidden space-y-4 mt-12 w-full">
+                    <button
+                        class="bg-white text-parrot-700 font-bold px-10 py-4 rounded-xl shadow-xl block w-full text-lg">Apply
+                        Now</button>
+                    <button
+                        class="bg-transparent border-2 border-white text-white font-bold px-10 py-4 rounded-xl block w-full text-lg">Current
+                        Openings</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. RECRUITMENT & BENEFITS SECTION (STRICT REF 1) -->
+    <section class="py-32 bg-white flex flex-col items-center">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Left: Recruitment Journey Map -->
+                <div class="bg-parrot-500 rounded-3xl p-12 shadow-2xl relative overflow-hidden group">
+                    <h3 class="text-white font-bold text-2xl uppercase tracking-widest mb-10 opacity-80"
+                        style="font-family: 'Outfit', sans-serif;">The IVT Recruitment Journey</h3>
+                    <!-- Flowchart Graphic Placeholder -->
+                    <div
+                        class="relative aspect-video bg-white/10 rounded-2xl flex items-center justify-center border-2 border-white/20">
+                        <div class="text-center p-8">
+                            <div
+                                class="w-32 h-32 bg-white rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                                <svg class="w-16 h-16 text-parrot-600" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <p class="text-white font-bold text-xl uppercase tracking-widest">Online Application
+                                Submission</p>
+                            <div class="mt-4 flex gap-2 justify-center">
+                                <div class="w-3 h-3 bg-white rounded-full opacity-50"></div>
+                                <div class="w-3 h-3 bg-white rounded-full"></div>
+                                <div class="w-3 h-3 bg-white rounded-full opacity-50"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Abstract circles like in image -->
+                    <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-white opacity-5 rounded-full"></div>
+                </div>
+
+                <!-- Right: Text Content -->
+                <div>
+                    <h2 class="text-5xl font-bold text-parrot-600 mb-8" style="font-family: 'Outfit', sans-serif;">
+                        Recruitment Process</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-12">
+                        Our recruitment process is designed to identify top talent efficiently and fairly, ensuring a
+                        seamless experience for candidates. We prioritize assessing skills, cultural fit, and potential
+                        for growth to build a strong and diverse team.
+                    </p>
+
+                    <h2 class="text-4xl font-bold text-parrot-600 mb-8" style="font-family: 'Outfit', sans-serif;">
+                        Benefits we offer</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-12">
+                        We offer top-notch amenities along with outstanding healthcare benefits for your entire family.
+                        We are dedicated to ensuring your well-being and providing you with the most comprehensive
+                        support possible.
+                    </p>
+
+                    <!-- Benefits Icons Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                        <div class="text-center group">
+                            <div
+                                class="w-16 h-16 bg-parrot-50 rounded-2xl flex items-center justify-center text-parrot-500 mx-auto mb-3 group-hover:bg-parrot-500 group-hover:text-white transition-all shadow-sm">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-gray-500">Health Care</p>
+                        </div>
+                        <div class="text-center group">
+                            <div
+                                class="w-16 h-16 bg-parrot-50 rounded-2xl flex items-center justify-center text-parrot-500 mx-auto mb-3 group-hover:bg-parrot-500 group-hover:text-white transition-all shadow-sm">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9">
+                                    </path>
+                                </svg>
+                            </div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-gray-500">Global Perks</p>
+                        </div>
+                        <div class="text-center group">
+                            <div
+                                class="w-16 h-16 bg-parrot-50 rounded-2xl flex items-center justify-center text-parrot-500 mx-auto mb-3 group-hover:bg-parrot-500 group-hover:text-white transition-all shadow-sm">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M14 10h4.757a2 2 0 011.708 3.033l-2.62 4.366a2 2 0 01-1.707.967l-2.741-.001V10zM10 10V6a2 2 0 00-2-2H4a2 2 0 00-2 2v10a2 2 0 002 2h2a2 2 0 002-2v-4a2 2 0 012-2h0z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-gray-500">Engaging Culture</p>
+                        </div>
+                        <div class="text-center group">
+                            <div
+                                class="w-16 h-16 bg-parrot-50 rounded-2xl flex items-center justify-center text-parrot-500 mx-auto mb-3 group-hover:bg-parrot-500 group-hover:text-white transition-all shadow-sm">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-gray-500">Our People</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SPLIT CTA SECTION (STRICT REF 2) -->
+    <section class="relative overflow-hidden bg-[#050505] flex flex-col md:flex-row min-h-[500px]">
+        <!-- Left Content (Black Panel) -->
+        <div class="md:w-[45%] flex flex-col justify-center p-12 lg:p-24 relative z-10">
+            <h2 class="text-5xl md:text-6xl font-bold text-white mb-10 leading-tight"
+                style="font-family: 'Outfit', sans-serif;"> Interested in <br> Joining Us?</h2>
+            <div class="flex flex-wrap gap-4">
+                <button
+                    class="bg-white text-gray-900 font-bold px-10 py-4 rounded-lg hover:bg-gray-100 transition-all text-sm uppercase tracking-widest">Apply
+                    Now</button>
+                <button
+                    class="bg-transparent border border-white text-white font-bold px-10 py-4 rounded-lg hover:bg-white/5 transition-all text-sm uppercase tracking-widest">Current
+                    Openings</button>
+            </div>
+        </div>
+
+        <!-- Right Content (Green Panel with Image) -->
+        <div class="md:w-[55%] relative bg-parrot-500 overflow-hidden">
+            <!-- Rounded divider edge if needed -->
+            <div
+                class="absolute left-0 top-0 bottom-0 w-32 bg-[#050505] -translate-x-1/2 rounded-tr-[160px] rounded-br-[160px] z-10 hidden md:block">
+            </div>
+
+            <!-- HD Business Photo - Handshake (Reliable Link) -->
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200"
+                class="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-50" alt="Join Our Team">
+            <div class="absolute inset-0 bg-gradient-to-l from-parrot-600/30 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- 4. Neon Integration Section (Ported) -->
+    <section class="py-32 bg-dark-900 border-t border-gray-800 relative overflow-hidden">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-16 md:mb-0">
+                <div class="flex items-center gap-4 mb-8">
+                    <img src="/logo.png?v=4" alt="Indus Valley Talent Logo" class="h-16 w-auto">
+                    <h2 class="text-3xl md:text-4xl font-semibold text-white tracking-[0.15em]"
+                        style="font-family: 'Outfit', sans-serif;">
+                        INDUS VALLEY TALENT
+                    </h2>
+                </div>
+                <p class="text-gray-400 text-lg max-w-md">Indus Valley Talent offers world class offshore outsourcing &
+                    consulting services specializing in Business Process Outsourcing solutions guaranteed to reduce
+                    costs and improve quality in every global market.</p>
+            </div>
+
+            <div class="md:w-1/2 relative min-h-[500px] flex items-center justify-center">
+                <div class="relative w-full h-full">
+                    <!-- Neon Gmail -->
+                    <div class="absolute top-[5%] left-[10%] group transition-all duration-500 hover:scale-110">
+                        <div
+                            class="w-20 h-20 rounded-[2rem] bg-gray-950 border border-gray-800 flex items-center justify-center shadow-[0_0_50px_-5px_rgba(234,67,53,0.7)] group-hover:shadow-[0_0_80px_0px_rgba(234,67,53,0.9)] transition-shadow duration-500">
+                            <svg class="w-10 h-10 text-[#ff3131] filter drop-shadow-[0_0_12px_rgba(255,49,49,0.9)]"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73l-1.202 1.21c-.26.262-.635.411-.996.402a1.385 1.385 0 0 1-.995-.401l-1.353-1.354-1.353 1.355c-.261.261-.636.41-1 .4a1.38 1.38 0 0 1-.996-.4l-1.192-1.2v9.158H5.637A1.637 1.637 0 0 1 4.001 19.366V5.457c0-2.023 2.385-3.116 3.916-1.795L12 7.067l4.083-3.405c1.53-1.32 3.917-.228 3.917 1.795z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Neon WhatsApp -->
+                    <div class="absolute top-[10%] right-[10%] group transition-all duration-500 hover:scale-110">
+                        <div
+                            class="w-24 h-24 rounded-[2.5rem] bg-gray-950 border border-gray-800 flex items-center justify-center shadow-[0_0_60px_-5px_rgba(37,211,102,0.7)] group-hover:shadow-[0_0_90px_0px_rgba(37,211,102,0.9)] transition-shadow duration-500">
+                            <svg class="w-12 h-12 text-[#25d366] filter drop-shadow-[0_0_15px_rgba(37,211,102,0.9)]"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 py-12">
+        <div
+            class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <img src="/logo.png?v=4" alt="Indus Valley Talent Logo" class="h-10 w-auto">
+                <span class="font-bold text-xl text-gray-900" style="font-family: 'Outfit', sans-serif;">INDUS VALLEY
+                    TALENT</span>
+            </div>
+            <p class="text-gray-500 text-sm">© 2024 Indus Valley Talent. All rights reserved.</p>
+            <div class="flex space-x-6 text-gray-400">
+                <a href="#" class="hover:text-parrot-500">Twitter</a>
+                <a href="#" class="hover:text-parrot-500">LinkedIn</a>
+                <a href="#" class="hover:text-parrot-500">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    if (isHidden) {
+                        mobileMenu.classList.remove('hidden');
+                        menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                    } else {
+                        mobileMenu.classList.add('hidden');
+                        menuIcon.setAttribute('d', 'M4 6h16M4 12h16m-7 6h7');
+                    }
+                });
+            }
+
+            const links = document.querySelectorAll('.nav-link');
+            const indicator = document.getElementById('nav-indicator');
+            const navContainer = document.getElementById('nav-container');
+
+            if (links.length && indicator) {
+                const activeLink = Array.from(links).find(l => l.getAttribute('href') === 'career.html');
+                if (activeLink) {
+                    const containerRect = navContainer.getBoundingClientRect();
+                    const linkRect = activeLink.getBoundingClientRect();
+                    gsap.set(indicator, { width: linkRect.width, x: linkRect.left - containerRect.left, opacity: 1 });
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

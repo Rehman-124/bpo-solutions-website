@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indus Valley Talent - One Inbox</title>
+    <link href="./src/input.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+
+<body class="font-sans antialiased text-slate-800 bg-white">
+
+    <!-- Navbar -->
+    <nav class="sticky top-4 z-50 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div
+            class="relative flex h-20 items-center justify-between rounded-2xl bg-white/80 backdrop-blur-md shadow-sm border border-parrot-100 px-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0 flex items-center gap-2" onclick="window.location.href='index.html'"
+                    style="cursor: pointer;">
+                    <!-- Logo -->
+                    <img src="/logo.png?v=4" alt="Indus Valley Talent Logo" class="h-10 w-auto">
+                    <span class="text-xl font-semibold tracking-wider text-gray-900"
+                        style="font-family: 'Outfit', sans-serif;">INDUS VALLEY TALENT</span>
+                </div>
+                <div class="hidden md:block ml-10">
+                    <div class="flex space-x-8 relative" id="nav-container">
+                        <a href="about.html"
+                            class="nav-link text-gray-600 hover:text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">About
+                            Us</a>
+                        <a href="why-ivt.html"
+                            class="nav-link text-gray-600 hover:text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">Why
+                            Indus Valley Talent</a>
+                        <a href="career.html"
+                            class="nav-link text-gray-600 hover:text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">Career</a>
+                        <a href="contact.html"
+                            class="nav-link text-gray-600 hover:text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">Contact
+                            Us</a>
+                        <div id="nav-indicator"
+                            class="absolute bottom-0 left-0 h-0.5 bg-parrot-500 rounded-full pointer-events-none opacity-0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center gap-4">
+                    <a href="#"
+                        class="px-5 py-2.5 text-sm font-medium text-gray-700 hover:text-parrot-700 transition-colors">Login</a>
+                    <a href="#" class="btn-primary flex items-center gap-2 !px-5 !py-2.5 text-sm">
+                        Get Started
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor" class="w-4 h-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                        </svg>
+                    </a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button"
+                    class="md:hidden p-2 text-gray-600 hover:text-parrot-600 focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Container -->
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-24 left-4 right-4 bg-white rounded-2xl shadow-2xl border border-parrot-100 p-6 z-50">
+            <div class="flex flex-col space-y-4">
+                <a href="about.html"
+                    class="text-lg font-medium text-gray-700 hover:text-parrot-600 px-4 py-2 rounded-lg hover:bg-parrot-50 transition-colors">About
+                    Us</a>
+                <a href="why-ivt.html"
+                    class="text-lg font-medium text-gray-700 hover:text-parrot-600 px-4 py-2 rounded-lg hover:bg-parrot-50 transition-colors">Why
+                    Indus Valley Talent</a>
+                <a href="career.html"
+                    class="text-lg font-medium text-gray-700 hover:text-parrot-600 px-4 py-2 rounded-lg hover:bg-parrot-50 transition-colors">Career</a>
+                <a href="contact.html"
+                    class="text-lg font-medium text-gray-700 hover:text-parrot-600 px-4 py-2 rounded-lg hover:bg-parrot-50 transition-colors">Contact
+                    Us</a>
+                <div class="pt-4 border-t border-gray-100 flex flex-col gap-4">
+                    <a href="#" class="px-4 py-3 text-center rounded-lg font-medium text-gray-700 bg-gray-50">Login</a>
+                    <a href="#"
+                        class="px-4 py-3 text-center rounded-lg font-medium text-white bg-parrot-600 shadow-lg shadow-parrot-600/20">Get
+                        Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <div class="relative overflow-hidden pt-16 pb-32 lg:pt-24 lg:pb-40">
+        <!-- Background Blob -->
+        <div
+            class="absolute top-0 left-0 -z-10 w-full h-full bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-parrot-100/60 via-white to-white">
+        </div>
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-parrot-200/40 rounded-full blur-3xl"></div>
+
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                <!-- Text Content -->
+                <div class="max-w-2xl">
+                    <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-6 leading-tight">
+                        Excellence in <br>
+                        <span class="text-parrot-500">Global Business Process Outsourcing</span>
+                    </h1>
+                    <p class="text-base text-gray-600 mb-8 leading-relaxed max-w-2xl text-justify">
+                        We provide comprehensive offshore outsourcing and consulting services tailored to meet the
+                        evolving
+                        needs of modern businesses. Our focus is on building efficient, scalable, and reliable process
+                        solutions that allow organizations to concentrate on their core objectives while we handle
+                        operational complexity. By combining industry expertise, innovative methodologies, and a
+                        commitment to quality.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 mt-8">
+                        <button
+                            class="bg-parrot-500 hover:bg-parrot-600 text-white font-semibold px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                            Get Started
+                        </button>
+                        <button
+                            class="bg-white border-2 border-gray-100 hover:border-parrot-200 text-gray-700 font-semibold px-8 py-4 rounded-full shadow-sm hover:shadow-md transition-all">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Side UI Mockup -->
+                <div class="relative lg:ml-12">
+                    <!-- Glassmorphism Container with explicit width/height to avoid collapse -->
+                    <!-- Right Side Animation -->
+                    <!-- Right Side Animation -->
+                    <div
+                        class="relative lg:ml-12 h-[500px] flex items-center justify-center overflow-hidden rounded-3xl bg-[#fdfdf8]/0 md:bg-transparent">
+                        <!-- Animation Container -->
+                        <div id="hero-animation-container"
+                            class="relative w-full h-full opacity-0 transition-opacity duration-1000">
+                            <!-- Background 'Ghost' Path (Lower Opacity) -->
+                            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 600"
+                                fill="none" preserveAspectRatio="xMidYMid slice">
+                                <path class="ghost-path"
+                                    d="M 100,300 C 100,100 300,100 300,300 C 300,500 500,500 500,300 C 500,100 700,100 700,300"
+                                    stroke="#ebe7da" stroke-width="40" stroke-linecap="round" fill="none" />
+                            </svg>
+
+                            <!-- Main Flowing Ribbon Path -->
+                            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 600"
+                                fill="none" preserveAspectRatio="xMidYMid slice">
+                                <!-- Ribbon 1 (Forward) -->
+                                <path id="main-ribbon"
+                                    d="M -50,300 C 50,100 250,50 350,200 C 450,350 250,550 150,450 C 50,350 200,150 400,100 C 600,50 750,200 700,400 C 650,600 450,550 350,450 C 250,350 450,250 600,300 C 750,350 850,500 900,300"
+                                    stroke="#4abc48" stroke-width="20" stroke-linecap="round" fill="none"
+                                    class="ribbon-path-1" />
+
+                                <!-- Ribbon 2 (Reverse/Counter) - Mirrored waves -->
+                                <path id="reverse-ribbon"
+                                    d="M -50,300 C 50,500 250,550 350,400 C 450,250 250,50 150,150 C 50,250 200,450 400,500 C 600,550 750,400 700,200 C 650,50 450,50 350,150 C 250,250 450,350 600,300 C 750,250 850,100 900,300"
+                                    stroke="#2c792d" stroke-width="20" stroke-linecap="round" fill="none"
+                                    class="ribbon-path-2 opacity-80" />
+                            </svg>
+
+                            <!-- Floating Industry Images (Positioned at 'Nodes') -->
+                            <!-- Node 1: Call Center Professional -->
+                            <div class="absolute w-28 h-28 rounded-full border-[5px] border-[#fdfdf8] shadow-2xl overflow-hidden bg-white z-10 grid-img-container"
+                                style="left: 15%; top: 40%;">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=300"
+                                    alt="Call Center Agent" class="w-full h-full object-cover">
+                            </div>
+                            <!-- Node 2: Modern Office Team -->
+                            <div class="absolute w-32 h-32 rounded-full border-[5px] border-[#fdfdf8] shadow-2xl overflow-hidden bg-white z-10 grid-img-container"
+                                style="left: 45%; top: 15%;">
+                                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=300"
+                                    alt="Modern Team" class="w-full h-full object-cover">
+                            </div>
+
+                            <!-- Node 3: Professional Man -->
+                            <div class="absolute w-28 h-28 rounded-full border-[5px] border-[#fdfdf8] shadow-2xl overflow-hidden bg-white z-10 grid-img-container"
+                                style="left: 35%; top: 70%;">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=300"
+                                    alt="Professional" class="w-full h-full object-cover">
+                            </div>
+
+                            <!-- Node 4: Skyscraper -->
+                            <div class="absolute w-24 h-24 rounded-full border-[5px] border-[#fdfdf8] shadow-2xl overflow-hidden bg-white z-10 grid-img-container"
+                                style="left: 60%; top: 25%;">
+                                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=300"
+                                    alt="Skyscraper" class="w-full h-full object-cover">
+                            </div>
+
+                            <!-- Node 5: Cityscape -->
+                            <div class="absolute w-28 h-28 rounded-full border-[5px] border-[#fdfdf8] shadow-2xl overflow-hidden bg-white z-10 grid-img-container"
+                                style="left: 80%; top: 65%;">
+                                <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=80&w=300"
+                                    alt="City" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <script>
+                        document.addEventListener('DOMContentLoaded', () => {
+                            const container = document.getElementById('hero-animation-container');
+                            if (!container) return;
+
+                            gsap.to(container, { opacity: 1, duration: 1.5 });
+
+                            // Configuration
+                            const greenColors = ["#4abc48", "#2c792d", "#369835", "#6ed769", "#204f23"];
+
+                            const ribbon1 = document.querySelector('.ribbon-path-1');
+                            const ribbon2 = document.querySelector('.ribbon-path-2');
+
+                            // 1. Color Cycling
+                            [ribbon1, ribbon2].forEach((ribbon, i) => {
+                                gsap.to(ribbon, {
+                                    stroke: gsap.utils.wrap(greenColors),
+                                    duration: 5 + i,
+                                    repeat: -1,
+                                    yoyo: true,
+                                    ease: "sine.inOut",
+                                    delay: i * 2
+                                });
+                            });
+
+                            // 2. Continuous drawing flow effect
+                            const len1 = ribbon1.getTotalLength();
+                            ribbon1.style.strokeDasharray = `${len1}`;
+                            ribbon1.style.strokeDashoffset = len1;
+
+                            gsap.to(ribbon1, {
+                                strokeDashoffset: -len1,
+                                duration: 8,
+                                repeat: -1,
+                                ease: "none"
+                            });
+
+                            const len2 = ribbon2.getTotalLength();
+                            ribbon2.style.strokeDasharray = `${len2}`;
+                            ribbon2.style.strokeDashoffset = -len2;
+
+                            gsap.to(ribbon2, {
+                                strokeDashoffset: len2,
+                                duration: 9,
+                                repeat: -1,
+                                ease: "none"
+                            });
+
+                            // 3. Floating Images (Static Visibility)
+                            const images = document.querySelectorAll('.grid-img-container');
+
+                            // Initial Appearance
+                            gsap.fromTo(images,
+                                { scale: 0, opacity: 0 },
+                                {
+                                    scale: 1,
+                                    opacity: 1,
+                                    duration: 1.2,
+                                    stagger: 0.15,
+                                    ease: "back.out(1.5)"
+                                }
+                            );
+
+                            // Gentle Floating Loop
+                            images.forEach((img, i) => {
+                                gsap.to(img, {
+                                    y: -15,
+                                    duration: 2.5 + (i * 0.3),
+                                    repeat: -1,
+                                    yoyo: true,
+                                    ease: "sine.inOut"
+                                });
+                            });
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. About Us Section (Parrot Green) -->
+    <section id="about-us" class="py-24 bg-parrot-500 text-white relative overflow-hidden">
+        <!-- Pattern Overlay -->
+        <div class="absolute inset-0 opacity-10"
+            style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');">
+        </div>
+
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
+            <div class="lg:grid lg:grid-cols-12 gap-12 text-left">
+                <!-- Text Sidebar -->
+                <div class="lg:col-span-4 mb-12 lg:mb-0">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">About us</h2>
+                    <p class="text-lg opacity-90 leading-relaxed max-w-md">
+                        Mindbridge is one of the fastest growing business process outsourcing companies in the world. We
+                        focus on helping you achieve your business goals.
+                    </p>
+                    <div class="mt-8">
+                        <button
+                            class="bg-white/10 border border-white/40 hover:bg-white hover:text-parrot-600 text-white font-medium px-8 py-3 rounded-lg transition-all">
+                            Get In Touch
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cards Grid -->
+                <div class="lg:col-span-8 grid sm:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div
+                        class="bg-parrot-50 text-gray-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group">
+                        <div class="w-16 h-16 mb-6 text-parrot-500 group-hover:scale-110 transition-transform">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-parrot-700 mb-3">100% Ownership</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Treat others as you would like to be treated.
+                            Your success is our success. We take full ownership.</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div
+                        class="bg-parrot-50 text-gray-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group">
+                        <div class="w-16 h-16 mb-6 text-parrot-500 group-hover:scale-110 transition-transform">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-parrot-700 mb-3">True Loyalty</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">We are dedicated to unwavering commitment to
+                            our clients, employees, and partners.</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div
+                        class="bg-parrot-50 text-gray-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group border border-parrot-100/50">
+                        <div
+                            class="w-16 h-16 mb-6 text-parrot-500 group-hover:scale-110 transition-transform bg-white rounded-full p-3 shadow-sm">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                class="w-full h-full">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-parrot-700 mb-3">Innovation</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">There is always a way to do it better. We
+                            strive towards creative new solutions.</p>
+                    </div>
+
+                    <!-- Card 4: Maximum Efficiency -->
+                    <div
+                        class="bg-parrot-50 text-gray-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group border border-parrot-100/50">
+                        <div
+                            class="w-16 h-16 mb-6 text-parrot-500 group-hover:scale-110 transition-transform bg-white rounded-full p-3 shadow-sm">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                class="w-full h-full">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-parrot-700 mb-3">Maximum Efficiency</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">We have complete belief in our working
+                            practices and the fact that no one can offer the quality we provide.</p>
+                    </div>
+
+                    <!-- Card 5: Resourcefulness -->
+                    <div
+                        class="bg-parrot-50 text-gray-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group border border-parrot-100/50">
+                        <div
+                            class="w-16 h-16 mb-6 text-parrot-500 group-hover:scale-110 transition-transform bg-white rounded-full p-3 shadow-sm">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                class="w-full h-full">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-parrot-700 mb-3">Resourcefulness</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Outsourcing is our oxygen. We adapt and
+                            innovate to create solutions that are tailor-made for our clients.</p>
+                    </div>
+
+                    <!-- Card 6: Global Scalability -->
+                    <div
+                        class="bg-parrot-50 text-gray-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group border border-parrot-100/50">
+                        <div
+                            class="w-16 h-16 mb-6 text-parrot-500 group-hover:scale-110 transition-transform bg-white rounded-full p-3 shadow-sm">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                class="w-full h-full">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-parrot-700 mb-3">Global Scalability</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Built to grow with you. Our infrastructure
+                            allows rapid scaling to meet your business demands anywhere.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Stats Section -->
+    <section class="py-20 bg-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div class="p-6">
+                    <p class="text-6xl font-black text-parrot-500 mb-2">25+</p>
+                    <p class="text-xl font-bold text-gray-900">Languages & Dialects</p>
+                </div>
+                <div class="p-6">
+                    <p class="text-6xl font-black text-parrot-500 mb-2">50+</p>
+                    <p class="text-xl font-bold text-gray-900">Countries Served</p>
+                </div>
+                <div class="p-6">
+                    <p class="text-6xl font-black text-parrot-500 mb-2">8000+</p>
+                    <p class="text-xl font-bold text-gray-900">Global Employees</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-center mt-12">
+                <div class="p-6">
+                    <p class="text-6xl font-black text-parrot-500 mb-2">90%</p>
+                    <p class="text-xl font-bold text-gray-900">Internal promotions</p>
+                </div>
+                <div class="p-6">
+                    <p class="text-6xl font-black text-parrot-500 mb-2">40%</p>
+                    <p class="text-xl font-bold text-gray-900">of our workforce are women</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. People/Carousel Section -->
+    <section class="py-12 bg-gray-50 overflow-hidden">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-6 h-[500px]">
+                <!-- Item 1 -->
+                <div class="relative rounded-2xl overflow-hidden group h-full">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        alt="People">
+                    <div
+                        class="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors flex flex-col justify-end p-8">
+                        <p class="text-white font-bold text-3xl mb-2">Amazing <br> humans.</p>
+                        <p class="text-white/80 uppercase tracking-widest text-sm font-semibold">Our People</p>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="relative rounded-2xl overflow-hidden group h-full mt-12 md:mt-0">
+                    <!-- Staggered slightly if needed -->
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        alt="Insights">
+                    <div
+                        class="absolute inset-0 bg-parrot-900/40 group-hover:bg-parrot-900/30 transition-colors flex flex-col justify-end p-8">
+                        <p class="text-white font-bold text-3xl mb-2">Rich <br> insights.</p>
+                        <p class="text-white/80 uppercase tracking-widest text-sm font-semibold">Our Insights</p>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="relative rounded-2xl overflow-hidden group h-full">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        alt="Tech">
+                    <div
+                        class="absolute inset-0 bg-blue-900/40 group-hover:bg-blue-900/30 transition-colors flex flex-col justify-end p-8">
+                        <p class="text-white font-bold text-3xl mb-2">Leading <br> Technology.</p>
+                        <p class="text-white/80 uppercase tracking-widest text-sm font-semibold">Our Sites</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Dark Feature Text - STRICT REFERENCE MATCH -->
+    <section class="py-32 bg-[#050505] relative overflow-hidden text-center mx-0 w-full group">
+        <!-- Grid Background: technical graph paper look -->
+        <div class="absolute inset-0 pointer-events-none" style="background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);">
+        </div>
+
+        <!-- Subtle glow in center -->
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-white/5 blur-[120px] rounded-full pointer-events-none">
+        </div>
+
+        <div class="relative max-w-5xl mx-auto px-6 z-10 flex flex-col items-center justify-center h-full">
+            <h2
+                class="text-3xl md:text-5xl font-medium text-white leading-tight mb-10 tracking-tight text-left md:text-center max-w-4xl mx-auto">
+                We help businesses grow by taking care of the tasks that slow you down.
+            </h2>
+
+            <p
+                class="text-gray-400 text-lg md:text-xl max-w-3xl mx-auto mb-20 leading-relaxed text-left md:text-center font-normal">
+                From customer support and back‑office operations to finance and IT services, our expert teams ensure
+                efficiency, quality, and cost savings — so you can focus on what matters most.
+            </p>
+
+            <!-- Pill Label at bottom -->
+            <div
+                class="inline-flex items-center justify-center px-6 py-2 border border-gray-800 rounded-full bg-[#0a0a0a] text-xs font-bold tracking-[0.2em] text-gray-500 uppercase">
+                Features
+            </div>
+
+            <!-- Horizontal Lines flanking the pill (optional details seen in high-end designs, adding if needed for structure) -->
+            <div class="absolute bottom-[2.75rem] left-0 w-[calc(50%-80px)] h-[1px] bg-gray-900 hidden md:block"></div>
+            <div class="absolute bottom-[2.75rem] right-0 w-[calc(50%-80px)] h-[1px] bg-gray-900 hidden md:block"></div>
+        </div>
+    </section>
+
+    <!-- 6. Case Studies -->
+    <section class="py-24 bg-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-black text-center mb-16">Case Studies</h2>
+
+            <div class="grid md:grid-cols-3 gap-8 gap-y-12">
+                <!-- Case 1: Fintech -->
+                <div class="group cursor-pointer perspective">
+                    <div
+                        class="relative overflow-hidden rounded-2xl h-72 shadow-lg transition-all duration-500 group-hover:shadow-2xl group-hover:-translate-y-2">
+                        <div
+                            class="absolute inset-0 bg-parrot-900/10 group-hover:bg-parrot-900/0 transition-colors z-10">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Fintech">
+                        <!-- Floating Text Card -->
+                        <div
+                            class="absolute bottom-6 left-1/2 -translate-x-1/2 w-10/12 bg-white/95 backdrop-blur-sm border border-parrot-100 shadow-xl rounded-xl p-5 text-center transition-all duration-300 group-hover:w-11/12 group-hover:bottom-8 z-20">
+                            <h3 class="font-bold text-xl text-gray-800 group-hover:text-parrot-600 transition-colors">
+                                Fintech</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 2: Ride Hailing -->
+                <div class="group cursor-pointer perspective">
+                    <div
+                        class="relative overflow-hidden rounded-2xl h-72 shadow-lg transition-all duration-500 group-hover:shadow-2xl group-hover:-translate-y-2">
+                        <div
+                            class="absolute inset-0 bg-parrot-900/10 group-hover:bg-parrot-900/0 transition-colors z-10">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Ride Hailing">
+                        <div
+                            class="absolute bottom-6 left-1/2 -translate-x-1/2 w-10/12 bg-white/95 backdrop-blur-sm border border-parrot-100 shadow-xl rounded-xl p-5 text-center transition-all duration-300 group-hover:w-11/12 group-hover:bottom-8 z-20">
+                            <h3 class="font-bold text-xl text-gray-800 group-hover:text-parrot-600 transition-colors">
+                                Ride Hailing</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 3: Food Delivery -->
+                <div class="group cursor-pointer perspective">
+                    <div
+                        class="relative overflow-hidden rounded-2xl h-72 shadow-lg transition-all duration-500 group-hover:shadow-2xl group-hover:-translate-y-2">
+                        <div
+                            class="absolute inset-0 bg-parrot-900/10 group-hover:bg-parrot-900/0 transition-colors z-10">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Food Delivery">
+                        <div
+                            class="absolute bottom-6 left-1/2 -translate-x-1/2 w-10/12 bg-white/95 backdrop-blur-sm border border-parrot-100 shadow-xl rounded-xl p-5 text-center transition-all duration-300 group-hover:w-11/12 group-hover:bottom-8 z-20">
+                            <h3 class="font-bold text-xl text-gray-800 group-hover:text-parrot-600 transition-colors">
+                                Food Delivery</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 4: Sales (New) -->
+                <div class="group cursor-pointer perspective">
+                    <div
+                        class="relative overflow-hidden rounded-2xl h-72 shadow-lg transition-all duration-500 group-hover:shadow-2xl group-hover:-translate-y-2">
+                        <div
+                            class="absolute inset-0 bg-parrot-900/10 group-hover:bg-parrot-900/0 transition-colors z-10">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Sales">
+                        <div
+                            class="absolute bottom-6 left-1/2 -translate-x-1/2 w-10/12 bg-white/95 backdrop-blur-sm border border-parrot-100 shadow-xl rounded-xl p-5 text-center transition-all duration-300 group-hover:w-11/12 group-hover:bottom-8 z-20">
+                            <h3 class="font-bold text-xl text-gray-800 group-hover:text-parrot-600 transition-colors">
+                                Sales</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 5: Telecom (New) -->
+                <div class="group cursor-pointer perspective">
+                    <div
+                        class="relative overflow-hidden rounded-2xl h-72 shadow-lg transition-all duration-500 group-hover:shadow-2xl group-hover:-translate-y-2">
+                        <div
+                            class="absolute inset-0 bg-parrot-900/10 group-hover:bg-parrot-900/0 transition-colors z-10">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Telecom">
+                        <div
+                            class="absolute bottom-6 left-1/2 -translate-x-1/2 w-10/12 bg-white/95 backdrop-blur-sm border border-parrot-100 shadow-xl rounded-xl p-5 text-center transition-all duration-300 group-hover:w-11/12 group-hover:bottom-8 z-20">
+                            <h3 class="font-bold text-xl text-gray-800 group-hover:text-parrot-600 transition-colors">
+                                Telecom</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 6: Content Moderation (New) -->
+                <div class="group cursor-pointer perspective">
+                    <div
+                        class="relative overflow-hidden rounded-2xl h-72 shadow-lg transition-all duration-500 group-hover:shadow-2xl group-hover:-translate-y-2">
+                        <div
+                            class="absolute inset-0 bg-parrot-900/10 group-hover:bg-parrot-900/0 transition-colors z-10">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Content Moderation">
+                        <div
+                            class="absolute bottom-6 left-1/2 -translate-x-1/2 w-10/12 bg-white/95 backdrop-blur-sm border border-parrot-100 shadow-xl rounded-xl p-5 text-center transition-all duration-300 group-hover:w-11/12 group-hover:bottom-8 z-20">
+                            <h3 class="font-bold text-xl text-gray-800 group-hover:text-parrot-600 transition-colors">
+                                Content Moderation</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Testimonials -->
+    <section class="bg-gray-50 py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <h2 class="text-4xl font-black">Testimonials</h2>
+                <div class="flex gap-2">
+                    <button
+                        class="w-10 h-10 rounded bg-white shadow-sm flex items-center justify-center hover:bg-parrot-500 hover:text-white transition-colors">←</button>
+                    <button
+                        class="w-10 h-10 rounded bg-white shadow-sm flex items-center justify-center hover:bg-parrot-500 hover:text-white transition-colors">→</button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg relative">
+                    <div class="absolute top-6 right-8 text-gray-200 text-6xl font-serif">”</div>
+                    <h4 class="font-bold text-lg mb-1">Vendor Manager</h4>
+                    <p class="text-parrot-600 text-sm font-medium mb-6">Industry: Ride Hailing</p>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        "In my role as Vendor Manager, we have cultivated an outstanding collaboration... They have
+                        always been remarkably flexible and adaptable."
+                    </p>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg relative border-t-4 border-parrot-500">
+                    <div class="absolute top-6 right-8 text-gray-200 text-6xl font-serif">”</div>
+                    <h4 class="font-bold text-lg mb-1">Head of Customer Service</h4>
+                    <p class="text-parrot-600 text-sm font-medium mb-6">Industry: Telecom</p>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        "Mindbridge's industry expertise and their commitment to understanding our needs resulted in
+                        exceptional quality of work and has been a game changer."
+                    </p>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg relative">
+                    <div class="absolute top-6 right-8 text-gray-200 text-6xl font-serif">”</div>
+                    <h4 class="font-bold text-lg mb-1">CX Lead</h4>
+                    <p class="text-parrot-600 text-sm font-medium mb-6">Industry: Fintech</p>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        "Highly professional, efficient and reliable. Mindbridge have been innovative and strategic in
+                        their approach."
+                    </p>
+                    <div class="flex text-parrot-500 mt-4 gap-1 transform scale-75 origin-left">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Contact Us Form (Parrot Green) -->
+    <section class="py-0 relative">
+        <div class="grid lg:grid-cols-2 min-h-[600px]">
+            <!-- Left Form -->
+            <div class="bg-parrot-500 p-12 lg:p-24 flex flex-col justify-center text-white">
+                <h2 class="text-4xl font-bold mb-4">Contact Us</h2>
+                <p class="text-parrot-100 mb-8 text-lg">We would love to hear from you!</p>
+
+                <form class="space-y-6">
+                    <div class="grid grid-cols-2 gap-6">
+                        <input type="text" placeholder="Name"
+                            class="w-full bg-parrot-400/30 border border-parrot-300/50 rounded-lg px-4 py-3 placeholder-parrot-100 text-white focus:outline-none focus:bg-parrot-600/50 transition-colors">
+                        <input type="email" placeholder="Email"
+                            class="w-full bg-parrot-400/30 border border-parrot-300/50 rounded-lg px-4 py-3 placeholder-parrot-100 text-white focus:outline-none focus:bg-parrot-600/50 transition-colors">
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <input type="tel" placeholder="Phone Number"
+                            class="w-full bg-parrot-400/30 border border-parrot-300/50 rounded-lg px-4 py-3 placeholder-parrot-100 text-white focus:outline-none focus:bg-parrot-600/50 transition-colors">
+                        <input type="text" placeholder="Company"
+                            class="w-full bg-parrot-400/30 border border-parrot-300/50 rounded-lg px-4 py-3 placeholder-parrot-100 text-white focus:outline-none focus:bg-parrot-600/50 transition-colors">
+                    </div>
+                    <textarea rows="4" placeholder="Your Message"
+                        class="w-full bg-parrot-400/30 border border-parrot-300/50 rounded-lg px-4 py-3 placeholder-parrot-100 text-white focus:outline-none focus:bg-parrot-600/50 transition-colors"></textarea>
+
+                    <button type="submit"
+                        class="bg-white text-parrot-600 font-bold px-8 py-3 rounded-lg hover:bg-parrot-50 transition-colors inline-block w-auto self-start">
+                        Submit
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Image -->
+            <div class="relative hidden lg:block">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=2070"
+                    class="absolute inset-0 w-full h-full object-cover" alt="Team">
+                <!-- Floating chat bubble icon -->
+                <div class="absolute bottom-8 right-8 bg-white p-4 rounded-full shadow-2xl">
+                    <svg class="w-8 h-8 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. App Integration/Pre-footer -->
+    <section class="py-32 bg-dark-900 border-t border-gray-800 relative overflow-hidden">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-16 md:mb-0">
+                <div class="flex items-center gap-4 mb-8">
+                    <img src="/logo.png?v=4" alt="Indus Valley Talent Logo" class="h-16 w-auto">
+                    <h2 class="text-3xl md:text-4xl font-semibold text-white tracking-[0.15em]"
+                        style="font-family: 'Outfit', sans-serif;">
+                        INDUS VALLEY TALENT
+                    </h2>
+                </div>
+                <p class="text-gray-400 text-lg max-w-md">Indus Valley Talent offers world class offshore outsourcing &
+                    consulting services specializing in Business Process Outsourcing solutions guaranteed to reduce
+                    costs and improve quality in every global market.</p>
+            </div>
+
+            <div class="md:w-1/2 relative min-h-[500px] flex items-center justify-center">
+                <!-- Neon App Icons Container -->
+                <div class="relative w-full h-full">
+                    <!-- Gmail -->
+                    <div class="absolute top-[5%] left-[10%] group transition-all duration-500 hover:scale-110">
+                        <div
+                            class="w-20 h-20 rounded-[2rem] bg-gray-950 border border-gray-800 flex items-center justify-center shadow-[0_0_50px_-5px_rgba(234,67,53,0.7)] group-hover:shadow-[0_0_80px_0px_rgba(234,67,53,0.9)] transition-shadow duration-500">
+                            <svg class="w-10 h-10 text-[#ff3131] filter drop-shadow-[0_0_12px_rgba(255,49,49,0.9)]"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73l-1.202 1.21c-.26.262-.635.411-.996.402a1.385 1.385 0 0 1-.995-.401l-1.353-1.354-1.353 1.355c-.261.261-.636.41-1 .4a1.38 1.38 0 0 1-.996-.4l-1.192-1.2v9.158H5.637A1.637 1.637 0 0 1 4.001 19.366V5.457c0-2.023 2.385-3.116 3.916-1.795L12 7.067l4.083-3.405c1.53-1.32 3.917-.228 3.917 1.795z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp -->
+                    <div class="absolute top-[10%] right-[10%] group transition-all duration-500 hover:scale-110">
+                        <div
+                            class="w-24 h-24 rounded-[2.5rem] bg-gray-950 border border-gray-800 flex items-center justify-center shadow-[0_0_60px_-5px_rgba(37,211,102,0.7)] group-hover:shadow-[0_0_90px_0px_rgba(37,211,102,0.9)] transition-shadow duration-500">
+                            <svg class="w-12 h-12 text-[#25d366] filter drop-shadow-[0_0_15px_rgba(37,211,102,0.9)]"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Instagram -->
+                    <div class="absolute top-[40%] left-[35%] group transition-all duration-500 hover:scale-110">
+                        <div
+                            class="w-24 h-24 rounded-[2.5rem] bg-gray-950 border border-gray-800 flex items-center justify-center shadow-[0_0_60px_-5px_rgba(225,48,108,0.7)] group-hover:shadow-[0_0_90px_0px_rgba(225,48,108,0.9)] transition-shadow duration-500">
+                            <svg class="w-12 h-12 text-[#ff006e] filter drop-shadow-[0_0_15px_rgba(255,0,110,0.9)]"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- LinkedIn -->
+                    <div class="absolute bottom-[10%] right-[25%] group transition-all duration-500 hover:scale-110">
+                        <div
+                            class="w-20 h-20 rounded-[2rem] bg-gray-950 border border-gray-800 flex items-center justify-center shadow-[0_0_50px_-5px_rgba(0,119,181,0.7)] group-hover:shadow-[0_0_80px_0px_rgba(0,119,181,0.9)] transition-shadow duration-500">
+                            <svg class="w-10 h-10 text-[#00a0dc] filter drop-shadow-[0_0_12px_rgba(0,160,220,0.9)]"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Facebook -->
+                    <div class="absolute bottom-[20%] left-[15%] group transition-all duration-500 hover:scale-110">
+                        <div
+                            class="w-20 h-20 rounded-[2rem] bg-gray-950 border border-gray-800 flex items-center justify-center shadow-[0_0_50px_-5px_rgba(24,119,242,0.7)] group-hover:shadow-[0_0_80px_0px_rgba(24,119,242,0.9)] transition-shadow duration-500">
+                            <svg class="w-10 h-10 text-[#1877f2] filter drop-shadow-[0_0_12px_rgba(24,119,242,0.9)]"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.791-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 py-12">
+        <div
+            class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <img src="/public/logo.png?v=4" alt="Indus Valley Talent Logo" class="h-10 w-auto">
+                <span class="font-bold text-xl text-gray-900">INDUS VALLEY TALENT</span>
+            </div>
+            <p class="text-gray-500 text-sm">© 2024 Indus Valley Talent. All rights reserved.</p>
+            <div class="flex space-x-6 text-gray-400">
+                <a href="#" class="hover:text-parrot-500">Twitter</a>
+                <a href="#" class="hover:text-parrot-500">LinkedIn</a>
+                <a href="#" class="hover:text-parrot-500">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    if (isHidden) {
+                        mobileMenu.classList.remove('hidden');
+                        menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                    } else {
+                        mobileMenu.classList.add('hidden');
+                        menuIcon.setAttribute('d', 'M4 6h16M4 12h16m-7 6h7');
+                    }
+                });
+            }
+
+            const links = document.querySelectorAll('.nav-link');
+            const indicator = document.getElementById('nav-indicator');
+            const navContainer = document.getElementById('nav-container');
+
+            if (links.length && indicator) {
+                links.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        // Allow navigation if href is not #
+                        if (link.getAttribute('href') !== '#') return;
+
+                        e.preventDefault();
+
+                        // Get position relative to container
+                        const containerRect = navContainer.getBoundingClientRect();
+                        const linkRect = link.getBoundingClientRect();
+
+                        const left = linkRect.left - containerRect.left;
+                        const width = linkRect.width;
+
+                        // Animate indicator
+                        gsap.to(indicator, {
+                            width: width,
+                            x: left,
+                            opacity: 1,
+                            duration: 0.5,
+                            ease: "elastic.out(1, 0.6)"
+                        });
+
+                        // Optional: Add active class state
+                        links.forEach(l => l.classList.remove('text-parrot-700', 'bg-parrot-50'));
+                        link.classList.add('text-parrot-700');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Indus Valley Talent</title>
+    <link href="./src/input.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+
+<body class="font-sans antialiased text-slate-800 bg-white">
+
+    <!-- Navbar -->
+    <nav class="sticky top-4 z-50 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div
+            class="relative flex h-20 items-center justify-between rounded-2xl bg-white/80 backdrop-blur-md shadow-sm border border-parrot-100 px-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0 flex items-center gap-2" onclick="window.location.href='index.html'"
+                    style="cursor: pointer;">
+                    <!-- Logo -->
+                    <img src="/logo.png?v=4" alt="Indus Valley Talent Logo" class="h-10 w-auto">
+                    <span class="text-xl font-semibold tracking-wider text-gray-900"
+                        style="font-family: 'Outfit', sans-serif;">INDUS VALLEY TALENT</span>
+                </div>
+                <div class="hidden md:block ml-10">
+                    <div class="flex space-x-8 relative" id="nav-container">
+                        <a href="about.html"
+                            class="nav-link text-gray-600 hover:text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">About
+                            Us</a>
+                        <a href="why-ivt.html"
+                            class="nav-link text-gray-600 hover:text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">Why
+                            Indus Valley Talent</a>
+                        <a href="career.html"
+                            class="nav-link text-gray-600 hover:text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">Career</a>
+                        <a href="contact.html"
+                            class="nav-link text-parrot-600 px-3 py-2 rounded-md text-sm font-medium transition-colors relative z-10">Contact
+                            Us</a>
+                        <div id="nav-indicator"
+                            class="absolute bottom-0 left-0 h-0.5 bg-parrot-500 rounded-full pointer-events-none opacity-0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center gap-4">
+                    <a href="#"
+                        class="px-5 py-2.5 text-sm font-medium text-gray-700 hover:text-parrot-700 transition-colors">Login</a>
+                    <a href="#" class="btn-primary flex items-center gap-2 !px-5 !py-2.5 text-sm">
+                        Get Started
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor" class="w-4 h-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                        </svg>
+                    </a>
+                </div>
+                <button id="mobile-menu-button"
+                    class="md:hidden p-2 text-gray-600 hover:text-parrot-600 focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-24 left-4 right-4 bg-white rounded-2xl shadow-2xl border border-parrot-100 p-6 z-50">
+            <div class="flex flex-col space-y-4">
+                <a href="about.html"
+                    class="text-lg font-medium text-gray-700 hover:text-parrot-600 px-4 py-2 rounded-lg hover:bg-parrot-50 transition-colors">About
+                    Us</a>
+                <a href="why-ivt.html"
+                    class="text-lg font-medium text-gray-700 hover:text-parrot-600 px-4 py-2 rounded-lg hover:bg-parrot-50 transition-colors">Why
+                    Indus Valley Talent</a>
+                <a href="career.html"
+                    class="text-lg font-medium text-gray-700 hover:text-parrot-600 px-4 py-2 rounded-lg hover:bg-parrot-50 transition-colors">Career</a>
+                <a href="contact.html"
+                    class="text-lg font-medium text-parrot-600 px-4 py-2 rounded-lg bg-parrot-50">Contact Us</a>
+                <div class="pt-4 border-t border-gray-100 flex flex-col gap-4">
+                    <a href="#" class="px-4 py-3 text-center rounded-lg font-medium text-gray-700 bg-gray-50">Login</a>
+                    <a href="#"
+                        class="px-4 py-3 text-center rounded-lg font-medium text-white bg-parrot-600 shadow-lg shadow-parrot-600/20">Get
+                        Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HEADER SECTION - STRICT REFERENCE MATCH -->
+    <header class="relative pt-32 pb-48 bg-[#000814] overflow-hidden">
+        <!-- Radial Blue/Teal Gradient Background (Matching second image) -->
+        <div class="absolute inset-0 bg-[#000814]"></div>
+        <div class="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_60%_70%,#1e3a8a_0%,transparent_50%)]">
+        </div>
+
+        <!-- Subtle Pattern Overlay -->
+        <div class="absolute inset-0 opacity-10" style="background-image: 
+                radial-gradient(circle at center, #ffffff 1px, transparent 1px);
+            background-size: 32px 32px;">
+        </div>
+
+        <!-- Business Photo (Blended) -->
+        <div class="absolute right-0 top-0 w-1/2 h-full hidden lg:block opacity-20 transform translate-x-20">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1200"
+                class="w-full h-full object-cover mix-blend-screen" alt="Business Team">
+        </div>
+
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left: Headline text -->
+                <div>
+                    <h1 class="text-5xl md:text-7xl font-bold text-white leading-tight mb-4"
+                        style="font-family: 'Outfit', sans-serif;">
+                        Let us know <br>
+                        how we can <br>
+                        assist <span class="text-parrot-500">you</span>
+                    </h1>
+                </div>
+
+                <!-- Right: Dropdown / Lead form -->
+                <div class="flex flex-col lg:items-end">
+                    <div class="w-full max-w-xl">
+                        <label class="block text-white text-xs font-bold uppercase tracking-widest mb-3">Contact
+                            Us</label>
+                        <div class="relative group">
+                            <select
+                                class="w-full bg-[#f3f4f6] text-gray-800 rounded-lg px-8 py-5 text-xl font-medium focus:ring-4 focus:ring-parrot-500/20 outline-none appearance-none cursor-pointer pr-12 transition-all">
+                                <option>Business Process Outsourcing</option>
+                                <option>IT Outsourcing</option>
+                                <option>Customer Experience</option>
+                                <option>General Information</option>
+                            </select>
+                            <div class="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. INFO BOXES SECTION - WHITE BACKGROUND (STRICT REFERENCE MATCH) -->
+    <section class="bg-gray-50 py-16 -mt-20 relative z-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Phone Box -->
+                <div
+                    class="bg-white rounded-xl p-12 flex items-center justify-between shadow-sm hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="flex items-center gap-8">
+                        <div
+                            class="w-16 h-16 bg-parrot-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-parrot-500/30">
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M20 10.999h2C22 5.869 18.127 2 12.999 2v2C17.025 4 20 6.974 20 10.999zM17 10.999h2c0-3.859-3.141-7-7-7v2c2.757 0 5 2.243 5 5z" />
+                                <path
+                                    d="M13.25 21.593c.103.02.208.032.312.032c.594 0 1.157-.253 1.545-.705l2.091-2.438c.677-.79.799-1.916.297-2.835l-2.096-3.834c-.452-.828-1.309-1.341-2.254-1.341h-2.1c-.945 0-1.802.513-2.254 1.341l-2.096 3.834c-.502.919-.38 2.045.297 2.835l2.091 2.438c.388.452.951.705 1.545.705c.104 0 .209-.012.312-.032z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-gray-900" style="font-family: 'Outfit', sans-serif;">
+                                +92-42-111-04-05-06</p>
+                            <p class="text-gray-500 font-medium text-lg mt-1">Give us a call</p>
+                        </div>
+                    </div>
+                    <!-- Faded background logo icon (as seen in ref) -->
+                    <div class="opacity-5 text-gray-900 transform scale-150 mr-4">
+                        <svg class="w-20 h-20" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 00-1.02.24l-2.2 2.2a15.05 15.05 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.02c-.37-1.12-.57-2.32-.57-3.57 0-.55-.45-1-1-1H3.5a1 1 0 00-1 1A17.5 17.5 0 0020 22a1 1 0 001-1v-4.5a1 1 0 00-1-1z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Email Box -->
+                <div
+                    class="bg-white rounded-xl p-12 flex items-center justify-between shadow-sm hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="flex items-center gap-8">
+                        <div
+                            class="w-16 h-16 bg-parrot-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-parrot-500/30">
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-gray-900" style="font-family: 'Outfit', sans-serif;">
+                                info@indusvalley.com</p>
+                            <p class="text-gray-500 font-medium text-lg mt-1">Drop us a line</p>
+                        </div>
+                    </div>
+                    <!-- Faded background envelope icon -->
+                    <div class="opacity-5 text-gray-900 transform scale-150 mr-4">
+                        <svg class="w-20 h-20" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Neon Integration Section (Ported from Index) -->
+    <section class="py-32 bg-dark-900 border-t border-gray-800 relative overflow-hidden">
+        <!-- Subtle Grid for Neon -->
+        <div class="absolute inset-0 pointer-events-none opacity-20" style="background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 40px 40px;">
+        </div>
+
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-16 md:mb-0">
+                <div class="flex items-center gap-4 mb-8">
+                    <img src="/logo.png?v=4" alt="Indus Valley Talent Logo" class="h-16 w-auto">
+                    <h2 class="text-3xl md:text-4xl font-semibold text-white tracking-[0.15em]"
+                        style="font-family: 'Outfit', sans-serif;">
+                        INDUS VALLEY TALENT
+                    </h2>
+                </div>
+                <p class="text-gray-400 text-lg max-w-md">Indus Valley Talent offers world class offshore outsourcing &
+                    consulting services specializing in Business Process Outsourcing solutions guaranteed to reduce
+                    costs and improve quality in every global market.</p>
+            </div>
+
+            <div class="md:w-1/2 relative min-h-[500px] flex items-center justify-center">
+                <!-- Neon App Icons Container -->
+                <div class="relative w-full h-full">
+                    <!-- Gmail -->
+                    <div class="absolute top-[5%] left-[10%] group transition-all duration-500 hover:scale-110">
+                        <div
+                            class="w-20 h-20 rounded-[2rem] bg-gray-950 border border-gray-800 flex items-center justify-center shadow-[0_0_50px_-5px_rgba(234,67,53,0.7)] group-hover:shadow-[0_0_80px_0px_rgba(234,67,53,0.9)] transition-shadow duration-500">
+                            <svg class="w-10 h-10 text-[#ff3131] filter drop-shadow-[0_0_12px_rgba(255,49,49,0.9)]"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73l-1.202 1.21c-.26.262-.635.411-.996.402a1.385 1.385 0 0 1-.995-.401l-1.353-1.354-1.353 1.355c-.261.261-.636.41-1 .4a1.38 1.38 0 0 1-.996-.4l-1.192-1.2v9.158H5.637A1.637 1.637 0 0 1 4.001 19.366V5.457c0-2.023 2.385-3.116 3.916-1.795L12 7.067l4.083-3.405c1.53-1.32 3.917-.228 3.917 1.795z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp -->
+                    <div class="absolute top-[10%] right-[10%] group transition-all duration-500 hover:scale-110">
+                        <div
+                            class="w-24 h-24 rounded-[2.5rem] bg-gray-950 border border-gray-800 flex items-center justify-center shadow-[0_0_60px_-5px_rgba(37,211,102,0.7)] group-hover:shadow-[0_0_90px_0px_rgba(37,211,102,0.9)] transition-shadow duration-500">
+                            <svg class="w-12 h-12 text-[#25d366] filter drop-shadow-[0_0_15px_rgba(37,211,102,0.9)]"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Instagram -->
+                    <div class="absolute top-[40%] left-[35%] group transition-all duration-500 hover:scale-110">
+                        <div
+                            class="w-24 h-24 rounded-[2.5rem] bg-gray-950 border border-gray-800 flex items-center justify-center shadow-[0_0_60px_-5px_rgba(225,48,108,0.7)] group-hover:shadow-[0_0_90px_0px_rgba(225,48,108,0.9)] transition-shadow duration-500">
+                            <svg class="w-12 h-12 text-[#ff006e] filter drop-shadow-[0_0_15px_rgba(255,0,110,0.9)]"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- LinkedIn -->
+                    <div class="absolute bottom-[10%] right-[25%] group transition-all duration-500 hover:scale-110">
+                        <div
+                            class="w-20 h-20 rounded-[2rem] bg-gray-950 border border-gray-800 flex items-center justify-center shadow-[0_0_50px_-5px_rgba(0,119,181,0.7)] group-hover:shadow-[0_0_80px_0px_rgba(0,119,181,0.9)] transition-shadow duration-500">
+                            <svg class="w-10 h-10 text-[#00a0dc] filter drop-shadow-[0_0_12px_rgba(0,160,220,0.9)]"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Facebook -->
+                    <div class="absolute bottom-[20%] left-[15%] group transition-all duration-500 hover:scale-110">
+                        <div
+                            class="w-20 h-20 rounded-[2rem] bg-gray-950 border border-gray-800 flex items-center justify-center shadow-[0_0_50px_-5px_rgba(24,119,242,0.7)] group-hover:shadow-[0_0_80px_0px_rgba(24,119,242,0.9)] transition-shadow duration-500">
+                            <svg class="w-10 h-10 text-[#1877f2] filter drop-shadow-[0_0_12px_rgba(24,119,242,0.9)]"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.791-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 py-12">
+        <div
+            class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <img src="/logo.png?v=4" alt="Indus Valley Talent Logo" class="h-10 w-auto">
+                <span class="font-bold text-xl text-gray-900" style="font-family: 'Outfit', sans-serif;">INDUS VALLEY
+                    TALENT</span>
+            </div>
+            <p class="text-gray-500 text-sm">© 2024 Indus Valley Talent. All rights reserved.</p>
+            <div class="flex space-x-6 text-gray-400">
+                <a href="#" class="hover:text-parrot-500">Twitter</a>
+                <a href="#" class="hover:text-parrot-500">LinkedIn</a>
+                <a href="#" class="hover:text-parrot-500">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    if (isHidden) {
+                        mobileMenu.classList.remove('hidden');
+                        menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                    } else {
+                        mobileMenu.classList.add('hidden');
+                        menuIcon.setAttribute('d', 'M4 6h16M4 12h16m-7 6h7');
+                    }
+                });
+            }
+
+            const links = document.querySelectorAll('.nav-link');
+            const indicator = document.getElementById('nav-indicator');
+            const navContainer = document.getElementById('nav-container');
+
+            if (links.length && indicator) {
+                // Set initial position for "Contact Us" if active
+                const activeLink = Array.from(links).find(l => l.getAttribute('href') === 'contact.html');
+                if (activeLink) {
+                    const containerRect = navContainer.getBoundingClientRect();
+                    const linkRect = activeLink.getBoundingClientRect();
+                    gsap.set(indicator, {
+                        width: linkRect.width,
+                        x: linkRect.left - containerRect.left,
+                        opacity: 1
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
